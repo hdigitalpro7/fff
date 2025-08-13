@@ -34,7 +34,7 @@
 }
 
 .section-title {
-  font-size: 2.8rem;
+  font-size: 2.5rem;
   font-weight: 900;
   margin-bottom: 10px;
   background: linear-gradient(90deg, #7c3aed, #ff80ff);
@@ -146,4 +146,37 @@
 
 .next-btn {
   margin-left: 5px;
+}
+@media (max-width: 768px){
+  .section-title {
+  font-size: 1.3rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #7c3aed, #ff80ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  text-align: left;
+  margin-top: -13px;
+  text-align: center;
+}
+
+.section-subtitle {
+  font-size: 1.2rem;
+  color: #aaa;
+  margin-bottom: 40px;
+  text-align: center;
+}
+.image-column {
+  flex: 1 1 45%;
+  min-width: 300px;
+  margin-top: -20px;
+}
+
+.image-column img {
+  width: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+}
 }

@@ -6,6 +6,8 @@
 <title>Print & Graphics Studio</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/marquee.css">
+<link rel="stylesheet" href="css/count.css">
 <link
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -21,13 +23,38 @@ body {
 
 /* Hero */
 .hero {
-    background: linear-gradient(-45deg, #1a1a1a, #2d0f46, #0d0d0d, #1c0430);
+    background: linear-gradient(-45deg, #1a1a1a, #2d0f46, #1509fc, #1c0430);
     background-size: 400% 400%;
     animation: gradientBG 12s ease infinite;
     padding: 100px 20px;
     text-align: center;
     box-shadow: 0 0 25px rgba(162, 0, 255, 0.5);
 }
+.hero img,
+.about img {
+    width: 100%;
+    height: auto;           /* Keep proportions */
+    max-width: 100%;
+    object-fit: contain;    /* Show full image without stretch */
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(162, 0, 255, 0.4);
+}
+
+/* Desktop styling only */
+@media (min-width: 769px) {
+    .hero img {
+        max-width: 500px;
+        height: 450px;
+        object-fit: cover;
+    }
+
+    .about img {
+        max-width: 500px;
+        height: 550px;
+        object-fit: cover;
+    }
+}
+
 @keyframes gradientBG {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
@@ -221,6 +248,15 @@ body {
         max-width: 100%;
         height: auto;
     }
+.about img {
+    flex: 1;
+    max-width: 500px;
+    height: 550px; /* Fixed height */
+    object-fit: cover; /* Crop & maintain aspect ratio */
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(162, 0, 255, 0.4);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
 }
 
 </style>
@@ -279,16 +315,15 @@ body {
     <div class="dropdown">
       <a href="#"><i class="fas fa-cogs"></i> Services</a>
       <div class="dropdown-menu">
-        <a href="#">All</a>
-        <a href="#">Graphic Designing</a>
-        <a href="#">Large Printing</a>
-        <a href="#">Digital Printing</a>
-        <a href="#">Website Designing</a>
+        <a href="service1.html">All Signage</a>
+        <a href="service2.html">Graphic Designing</a>
+        <a href="service3.html">Large Printing</a>
+        <a href="service4.html">Digital Printing</a>
+        <a href="service5.html">Website Designing</a>
       </div>
     </div>
     <a href="#"><i class="fas fa-briefcase"></i> Works</a>
-    <a href="#"><i class="fas fa-building"></i> Studio</a>
-    <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
     <div class="actions">
       <button class="quote-btn">Get Quote</button>
     </div>
@@ -305,7 +340,29 @@ body {
     <img src="IMAGES/WhatsApp Image 2025-08-11 at 10.55.51 AM (2).jpeg" alt="Print & Graphics Studio">
 </section>
 
-
+<!-- COUNTER SECTION -->
+<section class="counter-section">
+  <div class="container">
+    <div class="counter-grid">
+      <div class="counter-card">
+        <div class="counter-number" data-target="350">0</div>
+        <div class="counter-label">Projects Completed</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-number" data-target="120">0</div>
+        <div class="counter-label">Happy Clients</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-number" data-target="15">0</div>
+        <div class="counter-label">Awards Won</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-number" data-target="10">0</div>
+        <div class="counter-label">Years of Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- About -->
 <section class="about">
     <img src="IMAGES/img2.jpeg" alt="">
@@ -326,6 +383,18 @@ body {
         <p>We combine cutting-edge printing technology with personal service to bring your ideas to life – beautifully, quickly, and reliably.</p>
     </div>
 </section>
+<div class="marquee-container">
+  <div class="marquee">
+    <span class="highlight">Creative Designs</span> ★ 
+    <span>Brand Identity</span> ★ 
+    <span class="highlight">Print & Graphics</span> ★ 
+    <span>UI/UX Magic</span> ★ 
+    <span class="highlight">Visual Storytelling</span> ★ 
+    <span>Modern Aesthetics</span> ★ 
+    <span class="highlight">Contact Now</span> ★ 
+    <span>+64 220239039 +64 223424041</span> 
+  </div>
+</div>
 
 <!-- Why Choose Us -->
 <section class="why-choose">
@@ -337,7 +406,6 @@ body {
         <div class="grid-item"><i class="fas fa-user-friends"></i><p>Friendly Personal Service</p></div>
     </div>
 </section>
-
 <!-- VISIBLE-TEXT CREATIVE FOOTER -->
 <footer class="visible-footer">
   <!-- decorative wave -->
@@ -346,24 +414,63 @@ body {
   </svg>
 
   <div class="vf-inner">
+    <!-- Left Column -->
     <div class="vf-left">
       <img src="IMAGES/Logo (2) (1)_circle_crop.png" alt="Print & Graphics Studio" class="vf-logo" style="height: 100px;">
       <h2 class="vf-title">Print & Graphics Studio</h2>
-    <p class="vf-tag">
-  Creative printing & design solutions for businesses and individuals. <br>
-  Bringing your vision to life with precision and style. <br>
-  Quality. Style. Impact — every time. <br>
-  Turning ideas into reality that lasts.
-</p>
-
+      <p class="vf-tag">
+        Creative printing & design solutions for businesses and individuals. <br>
+        Bringing your vision to life with precision and style. <br>
+        Quality. Style. Impact — every time. <br>
+        Turning ideas into reality that lasts.
+      </p>
 
       <div class="vf-social" aria-label="Social links">
-        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i><span class="sr-text"> Facebook</span></a>
-        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i><span class="sr-text"> WhatsApp</span></a>
-        <a href="#" title="Instagram"><i class="fab fa-instagram"></i><span class="sr-text"> Instagram</span></a>
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
+        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i> Instagram</a>
       </div>
     </div>
 
+ <!-- Middle Column -->
+<div class="vf-middle">
+  
+  <div class="vf-links-row">
+    <!-- Quick Links -->
+    <div class="vf-links-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Services -->
+    <div class="vf-links-col">
+      <h3>Services</h3>
+      <ul>
+        <li><a href="#">All Signage</a></li>
+        <li><a href="#">Graphic Designing</a></li>
+        <li><a href="#">Large Printing</a></li>
+        <li><a href="#">Digital Printing</a></li>
+        <li><a href="#">Website Designing</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div class="vf-map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3190.610276574715!2d174.84882307674985!3d-36.8996705209368!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d0d4963a5db51db%3A0xcaff34504d14d430!2s53%20Queens%20Road%2C%20Panmure%2C%20Auckland!5e0!3m2!1sen!2sin!4v1754978485667!5m2!1sen!2sin"
+      width="100%"  style="border:0; height: 220px;" allowfullscreen loading="lazy"></iframe >
+  </div>
+
+</div>
+
+
+
+    <!-- Right Column -->
     <div class="vf-right">
       <h3>Contact Us</h3>
       <div class="vf-contact">
@@ -371,7 +478,6 @@ body {
         <p><strong>Email:</strong> <a href="mailto:panmuregraphics@gmail.com">panmuregraphics@gmail.com</a></p>
         <p><strong>Address:</strong> 53 Queens Road, Panmure, Auckland</p>
       </div>
-
       <a class="vf-cta" href="#">Get Quote</a>
     </div>
   </div>

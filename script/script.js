@@ -19,3 +19,19 @@ const toggleBtn = document.getElementById("menu-toggle");
       }
     });
   });
+  document.querySelectorAll('.dropdown > a').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    const dropdown = btn.parentElement;
+    dropdown.classList.toggle('open');
+  });
+});
+document.querySelectorAll('.dropdown > a').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault(); // Prevent default anchor behavior
+    const dropdown = this.parentElement;
+
+    // Toggle open class
+    dropdown.classList.toggle('open');
+  });
+});

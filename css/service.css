@@ -1,11 +1,11 @@
-  /* Existing styles above ... */
-
 .services-section {
   background: linear-gradient(145deg, #0d0d0d, #1a1a1a);
   padding: 80px 20px;
   text-align: center;
   position: relative;
   overflow: hidden;
+  color: #ddd;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .services-section::before {
@@ -21,73 +21,56 @@
 }
 
 @keyframes rotateBg {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-.container {
+.services-title {
   position: relative;
-  z-index: 1;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.section-title {
   font-size: 2.8rem;
   font-weight: 900;
-   margin-top: -60px;
+  margin-top: -40px;
+  margin-bottom: 10px;
   background: linear-gradient(90deg, #7c3aed, #ff80ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  background-clip: text;
   color: transparent;
+  z-index: 1;
 }
 
-.section-subtitle {
+.services-subtitle {
   font-size: 1.2rem;
   color: #aaa;
   margin-bottom: 60px;
-}
-
-/* New animation classes */
-.animate-fadeup {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.animate-fadeup.active {
-  opacity: 1;
-  transform: translateY(0);
+  position: relative;
+  z-index: 1;
 }
 
 .services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 35px;
-  align-items: stretch;
 }
 
 .service-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(12px);
   padding: 40px 25px;
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.4s ease;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+  cursor: pointer;
   text-align: left;
   position: relative;
   overflow: hidden;
-  height: 100%;
-  z-index: 1;
 }
 
 .service-card::after {
@@ -101,6 +84,7 @@
   transform: rotate(0deg);
   transition: transform 0.6s ease;
   z-index: -1;
+  border-radius: 20px;
 }
 
 .service-card:hover::after {
@@ -112,103 +96,144 @@
   box-shadow: 0 0 35px rgba(124, 58, 237, 0.4);
 }
 
-.icon-wrapper {
-  background: linear-gradient(135deg, #7c3aed, #b794f4);
-  color: #fff;
-  width: 70px;
-  height: 70px;
+.card-media {
+  height: 180px;
+  overflow: hidden;
   border-radius: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  margin-bottom: 20px;
-  box-shadow: 0 0 20px rgba(124, 58, 237, 0.6);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  margin-bottom: 25px;
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.3);
 }
 
-.service-card:hover .icon-wrapper {
-  transform: rotate(10deg) scale(1.1);
-  box-shadow: 0 0 35px rgba(124, 58, 237, 1);
+.service-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  filter: brightness(0.85);
+  border-radius: 15px;
 }
 
-.service-card h3 {
-  font-size: 1.4rem;
+.service-card:hover .service-img {
+  transform: scale(1.1);
+  filter: brightness(1);
+}
+
+.service-index {
+  font-weight: 900;
+  color: #b8a9ff;
+  font-size: 1.5rem;
+  user-select: none;
+  letter-spacing: 3px;
+  font-family: 'Orbitron', sans-serif;
   margin-bottom: 15px;
+  text-shadow: 0 0 10px #ac98ffcc;
+}
+
+.service-title {
+  font-size: 1.5rem;
   font-weight: 700;
   color: #fff;
+  margin-bottom: 15px;
+  text-shadow: 0 0 6px #9577ffcc;
 }
 
-.service-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 20px 0;
-}
-
-.service-list li {
+.service-desc {
   color: #ccc;
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  transition: color 0.3s ease;
-  cursor: default;
+  font-size: 1rem;
+  line-height: 1.5;
+  flex-grow: 1;
+  margin-bottom: 25px;
+  text-shadow: 0 0 3px #000000bb;
 }
 
-.service-list li:hover {
-  color: #fff;
-}
-
-.order-btn {
-  display: inline-block;
+.btn-order {
   background: linear-gradient(90deg, #7c3aed, #b794f4);
   color: white;
-  padding: 10px 20px;
+  padding: 12px 30px;
   border-radius: 50px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: all 0.3s ease;
+  font-weight: 700;
   cursor: pointer;
+  border: none;
+  align-self: center; /* बटन को कार्ड के बीच में केंद्रित करता है */
+  box-shadow: 0 0 18px #7c3aedcc;
+  transition: all 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 1.1px;
+  text-align: center;
 }
 
-.order-btn:hover {
+.btn-order:hover,
+.btn-order:focus {
   background: white;
   color: #7c3aed;
-}
-.services-grid.top-three {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 35px;
-  margin-bottom: 60px;
+  box-shadow: 0 0 30px #b794f4cc;
+  outline: none;
+  transform: scale(1.05);
 }
 
-.services-center-wrapper {
-  display: flex;
-  justify-content: center;
-  gap: 40px;
-  flex-wrap: wrap;
+/* Responsive */
+
+@media (max-width: 900px) {
+  .services-grid {
+    justify-content: center;
+  }
+  
+  .service-card {
+    width: 90%;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-section {
+    padding: 50px 15px;
+  }
+  .service-card {
+    width: 100%;
+    padding: 30px 20px;
+  }
+  .services-title {
+    font-size: 2.2rem;
+  }
+  .services-subtitle {
+    font-size: 1rem;
+    margin-bottom: 40px;
+  }
 }
 .services-grid {
   display: flex;
   gap: 35px;
   flex-wrap: wrap;
-}
-
-.top-row {
-  justify-content: center;
-  margin-bottom: 50px;
-}
-
-.bottom-row {
   justify-content: center;
 }
 
+/* ऊपर वाली row में 3 कार्ड होंगे */
+.services-grid.top-row {
+  justify-content: center;
+  margin-bottom: 60px;
+}
+
+/* नीचे वाली row में 2 कार्ड होंगे, बीच में */
+.services-grid.bottom-row {
+  justify-content: center;
+}
+
+/* कार्ड्स की max width */
 .service-card {
-  flex: 1 1 280px;
-  max-width: 350px;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  padding: 40px 25px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.4s ease;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  flex: 1 1 300px;
+  max-width: 320px;
+  /* बाकी स्टाइलिंग जैसा पहले था */
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .services-grid.top-row,
+  .services-grid.bottom-row {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .service-card {
+    max-width: 100%;
+    width: 100%;
+  }
 }

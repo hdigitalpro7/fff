@@ -234,6 +234,32 @@
     color: #7c3aed;
     cursor: pointer;
   }
+.dropdown:hover .dropdown-menu {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+.dropdown-menu {
+  position: absolute;
+  top: 100%;   /* instead of 42px, use 100% to place it exactly below the dropdown */
+  left: 0;
+  
+}
+/* Desktop hover */
+@media (hover: hover) and (pointer: fine) {
+  .dropdown:hover .dropdown-menu {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dropdown open state for mobile (or on click) */
+.dropdown.open .dropdown-menu {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
 
   /* MOBILE STYLES */
   @media (max-width: 768px) {

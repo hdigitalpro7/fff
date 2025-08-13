@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Print & Graphics Studio</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/service.css">
+<link rel="stylesheet" href="css/wyechoose.css">
+<link rel="stylesheet" href="css/count.css">
+<link rel="stylesheet" href="css/marquee.css">
+<link rel="stylesheet" href="css/reviwes.css">
+<link rel="stylesheet" href="css/call.css">
+<link rel="stylesheet" href="css/footer.css">
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+<style>
+  /* Root colors */
+  :root {
+    --bg: #0e1117;
+    --primary: #6f42c1;
+    --primary-light: #9e75d6;
+    --text-light: #eee;
+    --text-muted: #aaa;
+    --card-bg: #1c1f2a;
+    --btn-bg: #6f42c1;
+    --btn-hover: #5a359d;
+    --shadow: rgba(111, 66, 193, 0.3);
+  }
+
+  /* Reset and base */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0; 
+    background: var(--bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-light);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1200px;
+    padding: 3rem 1.5rem 5rem;
+    margin: 0 auto;
+    margin-top: 150px;
+  }
+
+  /* Section title */
+  h2.section-title {
+    text-align: center;
+    font-weight: 900;
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    letter-spacing: 1.2px;
+    background: linear-gradient(90deg, #8e44ad, #c39bd3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Subtitle */
+  p.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Grid layout */
+  .signage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+  }
+
+  /* Card */
+  .sign-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 20px var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+  }
+  .sign-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px var(--shadow);
+  }
+
+  /* Image container */
+  .card-media {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    height: 180px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+  }
+  .sign-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.5s ease;
+  }
+  .sign-card:hover img {
+    transform: scale(1.1);
+  }
+
+  /* Content */
+  .card-body {
+    padding: 1.75rem 2rem 2rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Index number */
+  .index {
+    font-weight: 900;
+    font-size: 2.8rem;
+    color: var(--primary-light);
+    opacity: 0.15;
+    position: absolute;
+    top: 1.2rem;
+    right: 1.8rem;
+    user-select: none;
+    pointer-events: none;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  /* Title */
+  .card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+    color: var(--primary);
+  }
+
+  /* Description */
+  .card-desc {
+    flex-grow: 1;
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Order button */
+  .order-btn {
+    align-self: flex-start;
+    background: var(--btn-bg);
+    border: none;
+    padding: 0.55rem 1.8rem;
+    color: white;
+    font-weight: 600;
+    border-radius: 9999px;
+    cursor: pointer;
+    box-shadow: 0 6px 12px var(--shadow);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    user-select: none;
+  }
+  .order-btn:hover,
+  .order-btn:focus {
+    background-color: var(--btn-hover);
+    transform: translateY(-2px);
+    outline: none;
+  }
+
+  /* Positioning index inside card */
+  .card-body {
+    position: relative;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    h2.section-title {
+      font-size: 2.2rem;
+    }
+    .card-media {
+      height: 140px;
+    }
+    .index {
+      font-size: 2rem;
+      top: 1rem;
+      right: 1rem;
+    }
+  }
+  
+
+
+  
+</style>
+</head>
+<body>
+
+<!-- TOP INFO BAR -->
+ 
+<div class="top-info">
+  <div>
+    <a href="tel:+1234567890" title="Call Us">
+      <i class="fas fa-phone"></i>+64 220239039 +64 223424041
+    </a>
+    <a href="mailto:info@example.com" title="Email Us">
+      <i class="fas fa-envelope"></i> panmuregraphics@gmail.com
+    </a>
+  </div>
+  <div>
+    <a href="#" title="Our Address">
+      <i class="fas fa-map-marker-alt"></i>53 Queens Road, Panmure, Auckland
+    </a>
+  </div>
+  <div class="social-icons">
+    <a href="#" aria-label="Facebook" title="Facebook">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+   <a href="https://wa.me/911234567890" target="_blank" aria-label="WhatsApp" title="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+    <a href="#" aria-label="Instagram" title="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="#" aria-label="LinkedIn" title="LinkedIn">
+      <i class="fab fa-linkedin-in"></i>
+    </a>
+  </div>
+</div>
+
+<!--  navber  -->
+
+<nav>
+  <div class="logo">
+    <img src="IMAGES/Logo (2) (1)_circle_crop.png" alt="Logo" />
+    Print & Graphics Studio
+  </div>
+
+  <button class="toggle-btn" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <div class="menu" id="menu">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="aboutus.html"><i class="fas fa-info-circle"></i> About Us</a>
+
+    <div class="dropdown">
+      <a href="#"><i class="fas fa-cogs"></i> Services</a>
+      <div class="dropdown-menu">
+        <a href="service1.html">All Signage</a>
+        <a href="service2.html">Graphic Designing</a>
+        <a href="service3.html">Large Printing</a>
+        <a href="service4.html">Digital Printing</a>
+        <a href="service5.html">Website Designing</a>
+      </div>
+    </div>
+    <a href="#"><i class="fas fa-briefcase"></i> Works</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <div class="actions">
+      <button class="quote-btn">Get Quote</button>
+    </div>
+  </div>
+</nav>
+
+
+
+
+<section class="container" aria-labelledby="graphicDesignTitle"> 
+  <h2 id="graphicDesignTitle" class="section-title">Graphic Designing Services</h2>
+  <p class="section-subtitle">Creative and custom design solutions to bring your brand to life with style and impact.</p>
+
+  <div class="signage-grid">
+
+    <article class="sign-card" tabindex="0" role="article" aria-label="Logo Design">
+      <div class="card-media">
+        <img src="service2img/img1.jpeg" alt="Logo Design" />
+      </div>
+      <div class="card-body">
+        <span class="index">01</span>
+        <h3 class="card-title">Logo Design</h3>
+        <p class="card-desc">Unique logos that define your brand identity.</p>
+        <button class="order-btn" aria-label="Order Logo Design">Order Now</button>
+      </div>
+    </article>
+
+    <article class="sign-card" tabindex="0" role="article" aria-label="Menu Design">
+      <div class="card-media">
+        <img src="service2img/img2.jpeg" alt="Menu Design" />
+      </div>
+      <div class="card-body">
+        <span class="index">02</span>
+        <h3 class="card-title">Menu Design</h3>
+        <p class="card-desc">Eye-catching menus that enhance your customer's experience.</p>
+        <button class="order-btn" aria-label="Order Menu Design">Order Now</button>
+      </div>
+    </article>
+
+    <article class="sign-card" tabindex="0" role="article" aria-label="Flyer Design">
+      <div class="card-media">
+        <img src="service2img/img3.jpeg" alt="Flyer Design" />
+      </div>
+      <div class="card-body">
+        <span class="index">03</span>
+        <h3 class="card-title">Flyer Design</h3>
+        <p class="card-desc">Creative flyers that grab attention and promote your offers.</p>
+        <button class="order-btn" aria-label="Order Flyer Design">Order Now</button>
+      </div>
+    </article>
+
+    <article class="sign-card" tabindex="0" role="article" aria-label="Poster Design">
+      <div class="card-media">
+        <img src="service2img/img4.jpeg" alt="Poster Design" />
+      </div>
+      <div class="card-body">
+        <span class="index">04</span>
+        <h3 class="card-title">Poster Design</h3>
+        <p class="card-desc">Bold posters to make your message stand out.</p>
+        <button class="order-btn" aria-label="Order Poster Design">Order Now</button>
+      </div>
+    </article>
+
+    <article class="sign-card" tabindex="0" role="article" aria-label="T-Shirt Print">
+      <div class="card-media">
+        <img src="service2img/img5.jpeg" alt="T-Shirt Print" />
+      </div>
+      <div class="card-body">
+        <span class="index">05</span>
+        <h3 class="card-title">T-Shirt Print</h3>
+        <p class="card-desc">Custom T-shirt printing for promotional or personal use.</p>
+        <button class="order-btn" aria-label="Order T-Shirt Print">Order Now</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<div class="marquee-container">
+  <div class="marquee">
+    <span class="highlight">Creative Designs</span> ★ 
+    <span>Brand Identity</span> ★ 
+    <span class="highlight">Print & Graphics</span> ★ 
+    <span>UI/UX Magic</span> ★ 
+    <span class="highlight">Visual Storytelling</span> ★ 
+    <span>Modern Aesthetics</span> ★ 
+    <span class="highlight">Contact Now</span> ★ 
+    <span>+64 220239039 +64 223424041</span> 
+  </div>
+</div>
+<script>
+  // Simple order prompt interaction
+  document.querySelectorAll('.order-btn').forEach(button => {
+    button.addEventListener('click', (e) => {
+      const card = e.target.closest('.sign-card');
+      const title = card.querySelector('.card-title').textContent;
+      const name = prompt(`Order "${title}"\nPlease enter your name:`);
+      if (name) {
+        alert(`Thanks, ${name}! We will contact you soon about your order for "${title}".`);
+      }
+    });
+  });
+</script>
+
+<!-- VISIBLE-TEXT CREATIVE FOOTER -->
+<footer class="visible-footer">
+  <!-- decorative wave -->
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C200,80 400,0 720,40 C1040,80 1240,0 1440,40 L1440 0 L0 0 Z" fill="#6c3ad1"/>
+  </svg>
+
+  <div class="vf-inner">
+    <!-- Left Column -->
+    <div class="vf-left">
+      <img src="IMAGES/Logo (2) (1)_circle_crop.png" alt="Print & Graphics Studio" class="vf-logo" style="height: 100px;">
+      <h2 class="vf-title">Print & Graphics Studio</h2>
+      <p class="vf-tag">
+        Creative printing & design solutions for businesses and individuals. <br>
+        Bringing your vision to life with precision and style. <br>
+        Quality. Style. Impact — every time. <br>
+        Turning ideas into reality that lasts.
+      </p>
+
+      <div class="vf-social" aria-label="Social links">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
+        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i> Instagram</a>
+      </div>
+    </div>
+
+ <!-- Middle Column -->
+<div class="vf-middle">
+  
+  <div class="vf-links-row">
+    <!-- Quick Links -->
+    <div class="vf-links-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Services -->
+    <div class="vf-links-col">
+      <h3>Services</h3>
+      <ul>
+        <li><a href="#">All Signage</a></li>
+        <li><a href="#">Graphic Designing</a></li>
+        <li><a href="#">Large Printing</a></li>
+        <li><a href="#">Digital Printing</a></li>
+        <li><a href="#">Website Designing</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div class="vf-map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3190.610276574715!2d174.84882307674985!3d-36.8996705209368!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d0d4963a5db51db%3A0xcaff34504d14d430!2s53%20Queens%20Road%2C%20Panmure%2C%20Auckland!5e0!3m2!1sen!2sin!4v1754978485667!5m2!1sen!2sin"
+      width="100%"  style="border:0; height: 220px;" allowfullscreen loading="lazy"></iframe >
+  </div>
+
+</div>
+
+
+
+    <!-- Right Column -->
+    <div class="vf-right">
+      <h3>Contact Us</h3>
+      <div class="vf-contact">
+        <p><strong>Phone:</strong> <a href="tel:+64220239039">+64 220239039</a>, <a href="tel:+64223424041">+64 223424041</a></p>
+        <p><strong>Email:</strong> <a href="mailto:panmuregraphics@gmail.com">panmuregraphics@gmail.com</a></p>
+        <p><strong>Address:</strong> 53 Queens Road, Panmure, Auckland</p>
+      </div>
+      <a class="vf-cta" href="#">Get Quote</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- AOS Animation Library -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({ duration: 1200 });
+</script>
+<script src="script/reviwes.js"></script>
+<script src="script/count.js"></script>
+<script src="script/service.js"></script>
+<script src="script/script.js"></script>
+
+</body>
+</html>
